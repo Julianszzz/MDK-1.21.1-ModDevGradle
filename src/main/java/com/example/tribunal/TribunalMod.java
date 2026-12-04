@@ -82,6 +82,7 @@ public class TribunalMod {
         NeoForge.EVENT_BUS.register(new Anonimato());
         NeoForge.EVENT_BUS.register(new MuerteListener());
         NeoForge.EVENT_BUS.register(Tribunal.class);
+        NeoForge.EVENT_BUS.register(new Meet());
         NeoForge.EVENT_BUS.register(new Integridad());
 
         // Register the item to a creative tab

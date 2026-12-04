@@ -28,6 +28,7 @@ public class Anonimato {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         p.refreshDisplayName();
         p.refreshTabListName();
+        Red.enviar(p);
 
         Scoreboard sb = p.getServer().getScoreboard();
         PlayerTeam team = sb.getPlayerTeam("anon");

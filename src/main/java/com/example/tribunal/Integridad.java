@@ -22,8 +22,8 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 public class Integridad {
-    private static final int UMBRAL_GANANCIA = 3000;   // ítems ganados en 10 s
-    private static final int STRIKES_PARA_ALERTA = 2;
+    private static final int UMBRAL_GANANCIA = 2500;   // ítems ganados en 10 s
+    private static final int STRIKES_PARA_ALERTA = 3;
 
     private static class Estado {
         int anterior = -1, ganancia = 0, strikes = 0;
@@ -79,13 +79,16 @@ public class Integridad {
                         Component.literal("Teletransportarte al sospechoso"))));
 
         Tribunal.avisarAdmins(server,
-                Component.literal("Sospechoso: ")
-                        .append(Component.literal(nombre).withStyle(ChatFormatting.GOLD)),
-                Component.literal("Ganancia: +" + ganancia + " ítems en 10 s"),
+                Component.literal("")
+                        .append(Component.literal("⚖ Aviso admin")
+                                .withStyle(ChatFormatting.RED, ChatFormatting.BOLD))
+                        .append(Component.literal(" - Sospechoso: ").withStyle(ChatFormatting.GRAY))
+                        .append(Component.literal(nombre).withStyle(ChatFormatting.GOLD))
+                        .append(Component.literal(" (+" + ganancia + " ítems en 10 s)")
+                                .withStyle(ChatFormatting.GRAY)),
                 Component.literal("Posición: " + x + ", " + y + ", " + z + " (" + dim + ") ")
-                        .append(ir),
-                Component.literal("Registrado en tribunal-expediente.log")
-                        .withStyle(ChatFormatting.GRAY));
+                        .withStyle(ChatFormatting.GRAY)
+                        .append(ir));
 
         Tribunal.anunciarBug(server);
     }
